@@ -84,7 +84,7 @@ namespace MO31_Laptander_Wisp
 
         private void buttonTrain_Click(object sender, EventArgs e)
         {
-            network.Train(network);
+            network.Train();
 
             for (int i = 0; i < network.E_error_avr.Length; i++)
             {
@@ -92,6 +92,18 @@ namespace MO31_Laptander_Wisp
             }
 
             MessageBox.Show("Обучение успешно завершено.", "Иформация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void buttonTest_Click(object sender, EventArgs e)
+        {
+            network.Test();
+
+            for (int i = 0; i < network.E_error_avr.Length; i++)
+            {
+                chart_Eavr.Series[0].Points.AddY(network.E_error_avr[i]);
+            }
+
+            MessageBox.Show("Тестирование успешно завершено.", "Иформация", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
