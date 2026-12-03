@@ -14,8 +14,8 @@ namespace MO31_Laptander_Wisp.NeuroNet
 
         protected int numofneurons;
         protected int numofprevneurons;
-        protected const double learningrate = 0.05d;
-        protected const double momentum = 0.050d;
+        protected const double learningrate = 0.0800d;
+        protected const double momentum = 0.07100d;
         protected double[,] lastdeltaweights;
         protected Neuron[] neurons;
 
