@@ -54,6 +54,7 @@ namespace MO31_Laptander_Wisp
             this.label_probability = new System.Windows.Forms.Label();
             this.buttonTrain = new System.Windows.Forms.Button();
             this.chart_Eavr = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.buttonTest = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_NecessaryOutput)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.chart_Eavr)).BeginInit();
             this.SuspendLayout();
@@ -283,7 +284,7 @@ namespace MO31_Laptander_Wisp
             // label_output
             // 
             this.label_output.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label_output.Location = new System.Drawing.Point(5, 176);
+            this.label_output.Location = new System.Drawing.Point(5, 178);
             this.label_output.Name = "label_output";
             this.label_output.Size = new System.Drawing.Size(94, 28);
             this.label_output.TabIndex = 19;
@@ -293,7 +294,7 @@ namespace MO31_Laptander_Wisp
             // label_probability
             // 
             this.label_probability.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label_probability.Location = new System.Drawing.Point(105, 178);
+            this.label_probability.Location = new System.Drawing.Point(7, 212);
             this.label_probability.Name = "label_probability";
             this.label_probability.Size = new System.Drawing.Size(96, 28);
             this.label_probability.TabIndex = 20;
@@ -316,9 +317,9 @@ namespace MO31_Laptander_Wisp
             this.chart_Eavr.ChartAreas.Add(chartArea1);
             this.chart_Eavr.Location = new System.Drawing.Point(205, 10);
             this.chart_Eavr.Name = "chart_Eavr";
-            series1.BorderWidth = 3;
+            series1.BorderWidth = 2;
             series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Bubble;
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
             series1.Color = System.Drawing.Color.Red;
             series1.Name = "Series_Eavr";
             series1.YValuesPerPoint = 2;
@@ -330,11 +331,22 @@ namespace MO31_Laptander_Wisp
             title1.Text = "График средних энергий ошибок";
             this.chart_Eavr.Titles.Add(title1);
             // 
+            // buttonTest
+            // 
+            this.buttonTest.Location = new System.Drawing.Point(106, 177);
+            this.buttonTest.Name = "buttonTest";
+            this.buttonTest.Size = new System.Drawing.Size(95, 29);
+            this.buttonTest.TabIndex = 23;
+            this.buttonTest.Text = "Тестировать";
+            this.buttonTest.UseVisualStyleBackColor = true;
+            this.buttonTest.Click += new System.EventHandler(this.buttonTest_Click);
+            // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(620, 220);
+            this.ClientSize = new System.Drawing.Size(620, 249);
+            this.Controls.Add(this.buttonTest);
             this.Controls.Add(this.chart_Eavr);
             this.Controls.Add(this.buttonTrain);
             this.Controls.Add(this.label_probability);
@@ -392,6 +404,7 @@ namespace MO31_Laptander_Wisp
         private System.Windows.Forms.Label label_probability;
         private System.Windows.Forms.Button buttonTrain;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart_Eavr;
+        private System.Windows.Forms.Button buttonTest;
     }
 }
 
