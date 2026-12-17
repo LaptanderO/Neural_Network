@@ -24,6 +24,7 @@ namespace MO31_Laptander_Wisp.NeuroNet
         public double Output { get => output; }
         public double Derivative { get => derivative; }
 
+        // Свойства параметров активации
         public double Alpha { get => alpha; set => alpha = value; }
         public double Beta { get => beta; set => beta = value; }
 
@@ -39,25 +40,19 @@ namespace MO31_Laptander_Wisp.NeuroNet
         {
             inputs = i;
 
+            // Вычисление индуцированного поля нейрона
             double sum = weights[0];
 
-            // Вычисление взвешенной суммы
-            for (int j = 0; j < i.Length; j++)
+            for (int j = 0; j < inputs.Length; j++)
             {
-                sum += i[j] * weights[j + 1];
+                sum += inputs[j] * weights[j + 1];
             }
 
             switch (type)
             {
                 case NeuronType.Hidden:
 
-                    // Общие промежуточные вычисления
-                    double z = beta * sum;
-                    double e = Exp(-2.0 * Abs(z));
-
-                    // Активация и производная
-                    output = Tanh(z, e);
-                    derivative = Tanh_Derivator(z, e);
+                    TanhAndDeriv(sum);
 
                     break;
 
@@ -69,18 +64,15 @@ namespace MO31_Laptander_Wisp.NeuroNet
             }
         }
 
-        // Обобщённая функция активации tanh
-        private double Tanh(double z, double e)
+        // Обобщённая функция активации и её производная
+        private void TanhAndDeriv(double sum)
         {
-            return alpha * Sign(z) * (1.0 - e) / (1.0 + e);
-        }
+            double t = Tanh(beta * sum);
 
-        // Производная обобщённой функции активации
-        private double Tanh_Derivator(double z, double e)
-        {
-            double t = Sign(z) * (1.0 - e) / (1.0 + e);
+            output = alpha * t;
 
-            return alpha * beta * (1.0 - t * t);
+            derivative = alpha * beta * (1.0 - t * t);
         }
     }
 }
+
