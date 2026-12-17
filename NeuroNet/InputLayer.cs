@@ -54,7 +54,7 @@ namespace MO31_Laptander_Wisp.NeuroNet
         public void Shuffling_Array_Rows(double[,] arr)
         {
             int j;
-            Random random = new Random();
+            Random random = new Random(10);
 
             for (int i = arr.GetLength(0) - 1; i > 0; i--)
             {
