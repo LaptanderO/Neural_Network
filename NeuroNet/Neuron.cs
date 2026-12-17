@@ -1,77 +1,85 @@
-﻿using static System.Math;
 
+using static System.Math;
 
 namespace MO31_Laptander_Wisp.NeuroNet
 {
     class Neuron
     {
-        //поля
-        private NeuronType type; //тип нейрона
-        private double[] weights; // его веса
-        private double[] inputs;//его входы
-        private double output;//его выход
-        private double derivative;//производная
+        // Поля
+        private NeuronType type;
+        private double[] weights;
+        private double[] inputs;
+        private double output;
+        private double derivative;
 
-        //параметры обобщённой функции активации tanh
+        // Параметры обобщённой функции активации tanh
         // f(x) = alpha * tanh(beta * x)
-        private double alpha = 1.0d; //масштаб выхода (амплитуда)
-        private double beta = 1.0d; //крутизна (steepness)
+        private double alpha = 1.0d;
+        private double beta = 1.0d;
 
-        //свойства
+        // Свойства
         public double[] Weights { get => weights; set => weights = value; }
         public double[] Inputs { get => inputs; set => inputs = value; }
 
         public double Output { get => output; }
-
         public double Derivative { get => derivative; }
 
-        //свойства для параметров (если понадобится менять извне)
         public double Alpha { get => alpha; set => alpha = value; }
         public double Beta { get => beta; set => beta = value; }
 
-        //конструктор
+        // Конструктор
         public Neuron(double[] memoryWeights, NeuronType typeNeuron)
         {
             type = typeNeuron;
             weights = memoryWeights;
         }
 
-        //метод активации нейрона (нелинейные преобразования входного сигнала)
+        // Метод активации нейрона
         public void Activator(double[] i)
         {
-            inputs = i; // передача вектора входного сигнала в массив входных данных нейрона
-            double sum = weights[0]; //аффинное преобразование через смещение (нулевой вес - порог нейрона)
+            inputs = i;
 
-            for (int j = 0; j < inputs.Length; j++) //цикл вычисления индуцированного поля нейрона
+            double sum = weights[0];
+
+            // Вычисление взвешенной суммы
+            for (int j = 0; j < i.Length; j++)
             {
-                sum += inputs[j] * weights[j + 1]; // линейные преобразования входных сигналов
+                sum += i[j] * weights[j + 1];
             }
 
             switch (type)
             {
-                case NeuronType.Hidden: //для нейронов скрытого слоя
-                    output = Tanh(sum);
-                    derivative = Tanh_Derivator(sum);
+                case NeuronType.Hidden:
+
+                    // Общие промежуточные вычисления
+                    double z = beta * sum;
+                    double e = Exp(-2.0 * Abs(z));
+
+                    // Активация и производная
+                    output = Tanh(z, e);
+                    derivative = Tanh_Derivator(z, e);
+
                     break;
 
-                case NeuronType.Output: //для нейронов выходного слоя
+                case NeuronType.Output:
+
                     output = Exp(sum);
+
                     break;
             }
         }
 
-        //обобщённая функция активации: alpha * tanh(beta * sum)
-        private double Tanh(double sum)
+        // Обобщённая функция активации tanh
+        private double Tanh(double z, double e)
         {
-            double z = beta * sum;
-            return alpha * (Exp(z) - Exp(-z)) / (Exp(z) + Exp(-z));
+            return alpha * Sign(z) * (1.0 - e) / (1.0 + e);
         }
 
-        //производная: d/dx [alpha * tanh(beta * x)] = alpha * beta * (1 - tanh^2(beta * x))
-        private double Tanh_Derivator(double sum)
+        // Производная обобщённой функции активации
+        private double Tanh_Derivator(double z, double e)
         {
-            double z = beta * sum;
-            double t = (Exp(z) - Exp(-z)) / (Exp(z) + Exp(-z)); //tanh(beta * sum), без alpha
+            double t = Sign(z) * (1.0 - e) / (1.0 + e);
+
             return alpha * beta * (1.0 - t * t);
         }
     }
